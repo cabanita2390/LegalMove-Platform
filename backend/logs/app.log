@@ -1,0 +1,259 @@
+2026-04-08 22:05:21 | INFO     | main:analyze_contract:49 - Iniciando nuevo proceso de análisis de contrato.
+2026-04-08 22:05:22 | INFO     | image_parser:parse_contract_image:23 - Enviando imagen al LLM (Vision). Prompt: Extrae la estructura y cláusulas de este contrato original....
+2026-04-08 22:05:22 | DEBUG    | image_parser:parse_contract_image:24 - Detalle de la solicitud Vision - Imagen: [BASE64_DATA_HIDDEN], Prompt: Extrae la estructura y cláusulas de este contrato original.
+2026-04-08 22:05:28 | INFO     | image_parser:parse_contract_image:40 - Respuesta de Vision recibida exitosamente.
+2026-04-08 22:05:28 | DEBUG    | image_parser:parse_contract_image:41 - Contenido de la respuesta de Vision: El contrato de arrendamiento de local comercial tiene la siguiente estructura y cláusulas:
+
+1. **Encabezado:**
+   - Título: "CONTRATO DE ARRENDAMIENTO DE LOCAL COMERCIAL"
+   - Lugar y fecha: En [City], a [Date].
+
+2. **Comparecencia:**
+   - Partes involucradas: 
+     - Arrendador: [Company Name], NIF [NIF], representada por [Name], con DNI [DNI].
+     - Arrendatario: [Tenant Company Name], NIF [NIF], representada por [Tenant Name], con DNI [DNI].
+
+3. **Estipulaciones:**
+
+   - **Primera. Objeto:**...
+2026-04-08 22:05:28 | INFO     | image_parser:parse_contract_image:23 - Enviando imagen al LLM (Vision). Prompt: Extrae la estructura y cláusulas de esta enmienda....
+2026-04-08 22:05:28 | DEBUG    | image_parser:parse_contract_image:24 - Detalle de la solicitud Vision - Imagen: [BASE64_DATA_HIDDEN], Prompt: Extrae la estructura y cláusulas de esta enmienda.
+2026-04-08 22:05:35 | INFO     | image_parser:parse_contract_image:40 - Respuesta de Vision recibida exitosamente.
+2026-04-08 22:05:35 | DEBUG    | image_parser:parse_contract_image:41 - Contenido de la respuesta de Vision: El documento es un contrato de arrendamiento de local comercial con las siguientes cláusulas:
+
+1. **Objeto**: El arrendador cede un local comercial en la Calle Serrano, 12, Madrid, de 75 metros cuadrados para uso exclusivo como cafetería.
+
+2. **Duración**: El contrato tiene una vigencia de cinco años, prorrogables anualmente.
+
+3. **Renta**: La renta mensual es de 1,500 euros más IVA, pagadera en los primeros cinco días del mes mediante transferencia bancaria.
+
+4. **Fianza**: Se establece una fia...
+2026-04-08 22:05:35 | INFO     | agents.graph:contextualization_node:36 - Agente 1: Iniciando contextualización...
+2026-04-08 22:05:35 | DEBUG    | agents.graph:contextualization_node:37 - Prompt enviado al LLM (Agente 1): Contrato Original:
+El contrato de arrendamiento de local comercial tiene la siguiente estructura y cláusulas:
+
+1. **Encabezado:**
+   - Título: "CONTRATO DE ARRENDAMIENTO DE LOCAL COMERCIAL"
+   - Lugar y fecha: En [City], a [Date].
+
+2. **Comparecencia:**
+   - Partes involucradas: 
+     - Arrendador: [Company Name], NIF [NIF], representada por [Name], con DNI [DNI].
+     - Arrendatario: [Tenant Company Name], NIF [NIF], representada por [Tenant Name], con DNI [DNI].
+
+3. **Estipulaciones:**
+
+   - *...
+2026-04-08 22:05:42 | INFO     | agents.graph:contextualization_node:41 - Agente 1: Contextualización finalizada.
+2026-04-08 22:05:42 | DEBUG    | agents.graph:contextualization_node:42 - Respuesta del LLM (Agente 1): Para mapear las diferencias estructurales entre el Contrato Original y la Enmienda, se identifican las secciones presentes en ambos documentos y se determina cómo las cláusulas de la enmienda reemplazan, añaden o eliminan las del contrato original.
+
+### Contrato Original vs. Enmienda
+
+1. **Encabezado:**
+   - **Contrato Original:** Incluye título, lugar y fecha.
+   - **Enmienda:** No se menciona explícitamente, pero se asume que está presente implícitamente.
+
+2. **Comparecencia:**
+   - **Contrato...
+2026-04-08 22:05:42 | INFO     | agents.graph:extraction_node:70 - Agente 2: Iniciando extracción de cambios estructurada...
+2026-04-08 22:05:42 | DEBUG    | agents.graph:extraction_node:72 - Query enviado al LLM (Agente 2): Mapa de Contexto: Para mapear las diferencias estructurales entre el Contrato Original y la Enmienda, se identifican las secciones presentes en ambos documentos y se determina cómo las cláusulas de la enmienda reemplazan, añaden o eliminan las del contrato original.
+
+### Contrato Original vs. Enmienda
+
+1. **Encabezado:**
+   - **Contrato Original:** Incluye título, lugar y fecha.
+   - **Enmienda:** No se menciona explícitamente, pero se asume que está presente implícitamente.
+
+2. **Comparecencia:...
+2026-04-08 22:05:48 | INFO     | agents.graph:extraction_node:79 - Agente 2: Extracción finalizada.
+2026-04-08 22:05:48 | DEBUG    | agents.graph:extraction_node:80 - Resultado del análisis (Agente 2): {
+  "sections_changed": [
+    "Objeto",
+    "Renta",
+    "Obligaciones",
+    "Obras",
+    "Seguros",
+    "Jurisdicci\u00f3n"
+  ],
+  "topics_touched": [
+    "Ubicaci\u00f3n y Uso del Local",
+    "Plazo de Pago",
+    "Obligaciones del Arrendatario",
+    "Seguros",
+    "Jurisdicci\u00f3n"
+  ],
+  "summary_of_changes": "La enmienda al contrato introduce cambios significativos en la ubicaci\u00f3n y uso del local, especifica un plazo para el pago de la renta, a\u00f1ade nuevas obligaciones para el arr...
+2026-04-08 22:21:46 | INFO     | main:analyze_contract:49 - Iniciando nuevo proceso de análisis de contrato.
+2026-04-08 22:21:46 | INFO     | image_parser:parse_contract_image:23 - Enviando imagen al LLM (Vision). Prompt: Extrae la estructura y cláusulas de este contrato original....
+2026-04-08 22:21:46 | DEBUG    | image_parser:parse_contract_image:24 - Detalle de la solicitud Vision - Imagen: [BASE64_DATA_HIDDEN], Prompt: Extrae la estructura y cláusulas de este contrato original.
+2026-04-08 22:21:54 | INFO     | image_parser:parse_contract_image:40 - Respuesta de Vision recibida exitosamente.
+2026-04-08 22:21:54 | DEBUG    | image_parser:parse_contract_image:41 - Contenido de la respuesta de Vision: El contrato de arrendamiento de local comercial tiene la siguiente estructura y cláusulas:
+
+1. **Encabezado:**
+   - Título: "CONTRATO DE ARRENDAMIENTO DE LOCAL COMERCIAL"
+   - Lugar y fecha: En [City], a [Date].
+
+2. **Comparecencia:**
+   - Partes involucradas: 
+     - Arrendador: [Company Name], NIF [NIF], representada por [Name], con DNI [DNI].
+     - Arrendatario: [Tenant Company Name], NIF [NIF], representada por [Tenant Name], con DNI [DNI].
+
+3. **Estipulaciones:**
+
+   - **Primera. Objeto:**...
+2026-04-08 22:21:54 | INFO     | image_parser:parse_contract_image:23 - Enviando imagen al LLM (Vision). Prompt: Extrae la estructura y cláusulas de esta enmienda....
+2026-04-08 22:21:54 | DEBUG    | image_parser:parse_contract_image:24 - Detalle de la solicitud Vision - Imagen: [BASE64_DATA_HIDDEN], Prompt: Extrae la estructura y cláusulas de esta enmienda.
+2026-04-08 22:22:00 | INFO     | image_parser:parse_contract_image:40 - Respuesta de Vision recibida exitosamente.
+2026-04-08 22:22:00 | DEBUG    | image_parser:parse_contract_image:41 - Contenido de la respuesta de Vision: El documento es un contrato de arrendamiento de local comercial con las siguientes cláusulas:
+
+1. **Objeto**: El arrendador cede en arrendamiento un local comercial en Calle Serrano, 12, Madrid, de 75 metros cuadrados, para uso exclusivo como cafetería.
+
+2. **Duración**: El contrato tiene una vigencia de cinco años, prorrogables anualmente.
+
+3. **Renta**: La renta mensual es de 1,500 euros más IVA, pagadera en los primeros cinco días del mes mediante transferencia bancaria.
+
+4. **Fianza**: Se es...
+2026-04-08 22:22:00 | INFO     | agents.graph:contextualization_node:36 - Agente 1: Iniciando contextualización...
+2026-04-08 22:22:00 | DEBUG    | agents.graph:contextualization_node:37 - Prompt enviado al LLM (Agente 1): Contrato Original:
+El contrato de arrendamiento de local comercial tiene la siguiente estructura y cláusulas:
+
+1. **Encabezado:**
+   - Título: "CONTRATO DE ARRENDAMIENTO DE LOCAL COMERCIAL"
+   - Lugar y fecha: En [City], a [Date].
+
+2. **Comparecencia:**
+   - Partes involucradas: 
+     - Arrendador: [Company Name], NIF [NIF], representada por [Name], con DNI [DNI].
+     - Arrendatario: [Tenant Company Name], NIF [NIF], representada por [Tenant Name], con DNI [DNI].
+
+3. **Estipulaciones:**
+
+   - *...
+2026-04-08 22:22:08 | INFO     | agents.graph:contextualization_node:41 - Agente 1: Contextualización finalizada.
+2026-04-08 22:22:08 | DEBUG    | agents.graph:contextualization_node:42 - Respuesta del LLM (Agente 1): Para mapear las diferencias estructurales entre el Contrato Original y la Enmienda, se identifican las secciones presentes en ambos documentos y se determina cómo las cláusulas de la enmienda reemplazan, añaden o eliminan las del contrato original.
+
+### Contrato Original vs. Enmienda
+
+1. **Encabezado:**
+   - **Contrato Original:** Incluye título, lugar y fecha.
+   - **Enmienda:** No se menciona explícitamente, pero se asume que está presente implícitamente.
+
+2. **Comparecencia:**
+   - **Contrato...
+2026-04-08 22:22:08 | INFO     | agents.graph:extraction_node:70 - Agente 2: Iniciando extracción de cambios estructurada...
+2026-04-08 22:22:08 | DEBUG    | agents.graph:extraction_node:72 - Query enviado al LLM (Agente 2): Mapa de Contexto: Para mapear las diferencias estructurales entre el Contrato Original y la Enmienda, se identifican las secciones presentes en ambos documentos y se determina cómo las cláusulas de la enmienda reemplazan, añaden o eliminan las del contrato original.
+
+### Contrato Original vs. Enmienda
+
+1. **Encabezado:**
+   - **Contrato Original:** Incluye título, lugar y fecha.
+   - **Enmienda:** No se menciona explícitamente, pero se asume que está presente implícitamente.
+
+2. **Comparecencia:...
+2026-04-08 22:22:16 | INFO     | agents.graph:extraction_node:79 - Agente 2: Extracción finalizada.
+2026-04-08 22:22:16 | DEBUG    | agents.graph:extraction_node:80 - Resultado del análisis (Agente 2): {
+  "sections_changed": [
+    "Objeto",
+    "Renta",
+    "Obligaciones",
+    "Obras",
+    "Seguros",
+    "Jurisdicci\u00f3n"
+  ],
+  "topics_touched": [
+    "Arrendamiento",
+    "Pagos",
+    "Obligaciones del Arrendatario",
+    "Seguros",
+    "Jurisdicci\u00f3n"
+  ],
+  "summary_of_changes": "La enmienda al contrato de arrendamiento introduce cambios significativos en la direcci\u00f3n y uso del local, modifica la forma de pago de la renta, ampl\u00eda las obligaciones del arrendatario, a\u00f1ade...
+2026-04-08 22:41:48 | INFO     | main:root:41 - Solicitud recibida en la raíz (/).
+2026-04-08 22:47:30 | INFO     | main:analyze_contract:49 - Iniciando nuevo proceso de análisis de contrato.
+2026-04-08 22:47:30 | INFO     | image_parser:parse_contract_image:23 - Enviando imagen al LLM (Vision). Prompt: Extrae la estructura y cláusulas de este contrato original....
+2026-04-08 22:47:30 | DEBUG    | image_parser:parse_contract_image:24 - Detalle de la solicitud Vision - Imagen: [BASE64_DATA_HIDDEN], Prompt: Extrae la estructura y cláusulas de este contrato original.
+2026-04-08 22:47:38 | INFO     | image_parser:parse_contract_image:40 - Respuesta de Vision recibida exitosamente.
+2026-04-08 22:47:38 | DEBUG    | image_parser:parse_contract_image:41 - Contenido de la respuesta de Vision: El contrato de arrendamiento de local comercial tiene la siguiente estructura y cláusulas:
+
+1. **Encabezado:**
+   - Título: "CONTRATO DE ARRENDAMIENTO DE LOCAL COMERCIAL"
+   - Lugar y fecha: En [City], a [Date].
+
+2. **Comparecencia:**
+   - Partes involucradas: 
+     - Arrendador: Sociedad [Company Name], NIF [NIF], representada por [Name], con DNI [DNI].
+     - Arrendatario: Sociedad [Tenant Company Name], NIF [NIF], representada por [Tenant Name], con DNI [DNI].
+
+3. **Estipulaciones:**
+
+   - **...
+2026-04-08 22:47:38 | INFO     | image_parser:parse_contract_image:23 - Enviando imagen al LLM (Vision). Prompt: Extrae la estructura y cláusulas de esta enmienda....
+2026-04-08 22:47:38 | DEBUG    | image_parser:parse_contract_image:24 - Detalle de la solicitud Vision - Imagen: [BASE64_DATA_HIDDEN], Prompt: Extrae la estructura y cláusulas de esta enmienda.
+2026-04-08 22:47:45 | INFO     | image_parser:parse_contract_image:40 - Respuesta de Vision recibida exitosamente.
+2026-04-08 22:47:45 | DEBUG    | image_parser:parse_contract_image:41 - Contenido de la respuesta de Vision: El documento es un contrato de arrendamiento de local comercial. A continuación, se presenta la estructura y las cláusulas del contrato:
+
+### Estructura del Contrato:
+
+1. **Encabezado:**
+   - Título: "CONTRATO DE ARRENDAMIENTO DE LOCAL COMERCIAL"
+   - Fecha y lugar: Madrid, a 15 de mayo de 2026.
+
+2. **Partes:**
+   - Arrendador: Inmobiliaria Torres S.L., representada por Ignacio Torres.
+   - Arrendatario: Cafetería Luna Nueva S.L., representada por Elena Martínez.
+
+3. **Estipulaciones:**
+
+   - **...
+2026-04-08 22:47:45 | INFO     | agents.graph:contextualization_node:36 - Agente 1: Iniciando contextualización...
+2026-04-08 22:47:45 | DEBUG    | agents.graph:contextualization_node:37 - Prompt enviado al LLM (Agente 1): Contrato Original:
+El contrato de arrendamiento de local comercial tiene la siguiente estructura y cláusulas:
+
+1. **Encabezado:**
+   - Título: "CONTRATO DE ARRENDAMIENTO DE LOCAL COMERCIAL"
+   - Lugar y fecha: En [City], a [Date].
+
+2. **Comparecencia:**
+   - Partes involucradas: 
+     - Arrendador: Sociedad [Company Name], NIF [NIF], representada por [Name], con DNI [DNI].
+     - Arrendatario: Sociedad [Tenant Company Name], NIF [NIF], representada por [Tenant Name], con DNI [DNI].
+
+3. **Estipul...
+2026-04-08 22:47:54 | INFO     | agents.graph:contextualization_node:41 - Agente 1: Contextualización finalizada.
+2026-04-08 22:47:54 | DEBUG    | agents.graph:contextualization_node:42 - Respuesta del LLM (Agente 1): Para mapear las diferencias estructurales entre el Contrato Original y la Enmienda, se identifican las secciones presentes en ambos documentos y se determina cómo las cláusulas de la enmienda reemplazan, añaden o eliminan las del contrato original.
+
+### Mapeo de Estructura y Cláusulas:
+
+1. **Encabezado:**
+   - **Contrato Original:** Incluye el título, lugar y fecha.
+   - **Enmienda:** Similar estructura, pero con fecha y lugar específicos (Madrid, 15 de mayo de 2026).
+
+2. **Comparecencia/Partes:...
+2026-04-08 22:47:54 | INFO     | agents.graph:extraction_node:70 - Agente 2: Iniciando extracción de cambios estructurada...
+2026-04-08 22:47:54 | DEBUG    | agents.graph:extraction_node:72 - Query enviado al LLM (Agente 2): Mapa de Contexto: Para mapear las diferencias estructurales entre el Contrato Original y la Enmienda, se identifican las secciones presentes en ambos documentos y se determina cómo las cláusulas de la enmienda reemplazan, añaden o eliminan las del contrato original.
+
+### Mapeo de Estructura y Cláusulas:
+
+1. **Encabezado:**
+   - **Contrato Original:** Incluye el título, lugar y fecha.
+   - **Enmienda:** Similar estructura, pero con fecha y lugar específicos (Madrid, 15 de mayo de 2026).
+
+2. **Com...
+2026-04-08 22:48:00 | INFO     | agents.graph:extraction_node:79 - Agente 2: Extracción finalizada.
+2026-04-08 22:48:00 | DEBUG    | agents.graph:extraction_node:80 - Resultado del análisis (Agente 2): {
+  "sections_changed": [
+    "Encabezado",
+    "Comparecencia/Partes",
+    "Primera. Objeto",
+    "Quinta. Obligaciones",
+    "Sexta. Obras/Seguros",
+    "Octava. Jurisdicci\u00f3n"
+  ],
+  "topics_touched": [
+    "Identificaci\u00f3n de las partes",
+    "Objeto del contrato",
+    "Obligaciones del arrendatario",
+    "Seguros",
+    "Jurisdicci\u00f3n"
+  ],
+  "summary_of_changes": "La enmienda al contrato actualiza la informaci\u00f3n de las partes, el objeto del contrato, y la jurisdicci\u00f3n ...
